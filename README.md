@@ -4,12 +4,14 @@ Blocks em dashes from Claude responses. Injects the rule before every turn and f
 
 ## Install
 
-Available via [woutersf-marketplace](https://github.com/woutersf/woutersf-marketplace).
+# install from woutersf-marketplace
 
-```bash
-git clone https://github.com/woutersf/no-emdashes
-cd no-emdashes
-bash install.sh
+```shell
+/plugin marketplace add woutersf/woutersf-marketplace
+```
+
+```shell
+/plugin install no-emdashes@woutersf-marketplace
 ```
 
 ## How it works
