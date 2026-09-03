@@ -2,6 +2,8 @@
 
 Blocks em dashes from Claude responses. Injects the rule before every turn and forces a rewrite if one slips through.
 
+Background and the why behind it: [Claude skill: no emdashes](https://frederikwouters.be/blog/claude-skill-no-emdashes).
+
 ## Install
 
 # install from woutersf-marketplace
