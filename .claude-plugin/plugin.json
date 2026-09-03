@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "author": {
     "name": "Frederik Wouters",
-    "email": "frederik.wouters@dropsolid.com"
+    "email": "frederik.wouters@dropsolid.com",
+    "url": "https://frederikwouters.be/"
   },
   "homepage": "https://github.com/woutersf/no-emdashes",
   "repository": "https://github.com/woutersf/no-emdashes",

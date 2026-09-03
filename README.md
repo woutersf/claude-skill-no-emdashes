@@ -29,3 +29,7 @@ Blocks em dashes from Claude responses. Injects the rule before every turn and f
 
 - Claude Code CLI
 - Python 3
+
+## Author
+
+Made by [Frederik Wouters](https://frederikwouters.be/).
