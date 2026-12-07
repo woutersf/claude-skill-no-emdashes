@@ -35,3 +35,7 @@ Background and the why behind it: [Claude skill: no emdashes](https://frederikwo
 ## Author
 
 Made by [Frederik Wouters](https://frederikwouters.be/).
+
+## More skills
+
+More Claude Code plugins and skills by the same author: [woutersf-marketplace](https://github.com/woutersf/woutersf-marketplace).
