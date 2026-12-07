@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
 # Stop hook: reads the last assistant message from the transcript and blocks
-# Claude from stopping if an em dash (—) is found. Exit 2 feeds the message
-# back to Claude as a user turn, prompting self-correction.
+# Claude from stopping if an em dash (—) is found. Exit 2 writes the message to
+# stderr, which Claude sees and acts on, prompting self-correction.
 set -euo pipefail
 
 INPUT=$(cat)
+
+# Bail out when this hook already blocked once in this cycle, otherwise the
+# rewrite can loop forever.
+ACTIVE=$(python3 -c "
+import json, sys
+try:
+    data = json.loads(sys.argv[1])
+    print('1' if data.get('stop_hook_active') else '')
+except Exception:
+    print('')
+" "$INPUT" 2>/dev/null || echo "")
+
+if [ -n "$ACTIVE" ]; then
+  exit 0
+fi
 
 TRANSCRIPT=$(python3 -c "
 import json, sys
@@ -74,7 +89,7 @@ print(','.join(found))
 " <<< "$LAST_RESPONSE")
 
 if [ -n "$FOUND" ]; then
-  echo "Your response contains dash characters that are not allowed: $FOUND. Remove every one and rewrite those sentences using commas, colons, parentheses, or separate sentences. These characters are never permitted."
+  echo "Your response contains dash characters that are not allowed: $FOUND. Remove every one and rewrite those sentences using commas, colons, parentheses, or separate sentences. These characters are never permitted." >&2
   exit 2
 fi
 
